@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Together Forge — Technical Exercise Prep</title>
+<style>
+:root{
+  --bg:var(--theme-background,#ffffff);--bg-light:var(--theme-background-light,#f6f6f6);
+  --bg-mid:var(--theme-background-mid,#f0f0f0);--border:var(--theme-border-light,#e5e5e5);
+  --border-d:var(--theme-border-dark,#cccccc);--ink:var(--theme-text-primary,#1b1b1b);
+  --ink2:var(--theme-text-secondary,#727272);--hi:var(--theme-primary-highlight,#1b1b1b);
+  --sel:var(--theme-selected,#e8e8e8);--term:var(--theme-text-highlight,#fff8e5);
+  --accent:#343ced;--accent-soft:#eef0ff;--code-bg:#f4f4f6;--code-ink:#1b1b1b;
+  --red:#c0392b;--red-soft:#fbe9e7;--amber:#ca8a04;--amber-soft:#fbf4d9;--green:#0d8a6a;--green-soft:#e0f4ee;
+}
+html[data-theme='dark']{--accent-soft:#1a1f44;--code-bg:#161616;--code-ink:#e8e8e8;--term:#3a3320;--red-soft:#34110d;--amber-soft:#332a08;--green-soft:#082b21;}
+.a-blue{--accent:#343ced;--accent-soft:#eef0ff} html[data-theme='dark'] .a-blue{--accent-soft:#1a1f44}
+.a-orange{--accent:#ef601b;--accent-soft:#fdeee5} html[data-theme='dark'] .a-orange{--accent-soft:#3a2113}
+.a-teal{--accent:#0f7fb5;--accent-soft:#e1f1f9} html[data-theme='dark'] .a-teal{--accent-soft:#08293a}
+.a-green{--accent:var(--green);--accent-soft:var(--green-soft)}
+.a-red{--accent:var(--red);--accent-soft:var(--red-soft)}
+.a-amber{--accent:var(--amber);--accent-soft:var(--amber-soft)}
+.a-purple{--accent:#6b4ce6;--accent-soft:#efeafe} html[data-theme='dark'] .a-purple{--accent-soft:#221842}
+
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;font-size:15px}
+h1,h2,h3{font-family:"DM Sans",-apple-system,"Segoe UI",sans-serif;font-weight:500;line-height:1.25}
+code,pre,.mono{font-family:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.app{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
+.side{border-right:1px solid var(--border);background:var(--bg-light);padding:22px 15px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}
+.brand-t{font-size:16px;font-weight:500;margin:0 0 16px}
+.navgrp{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);margin:14px 6px 6px;font-weight:600}
+nav{display:flex;flex-direction:column;gap:2px}
+.ni{display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:8px;cursor:pointer;color:var(--ink);font-size:13.5px;border:none;background:transparent;text-align:left;width:100%;transition:background .15s}
+.ni:hover{background:var(--sel)}.ni.active{background:var(--hi);color:var(--bg)}
+.ni.active .tag{color:var(--bg);border-color:var(--bg)}
+.tag{flex:0 0 auto;min-width:24px;height:22px;padding:0 6px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:700;border:1px solid var(--border-d);color:var(--ink2)}
+.main{max-width:1000px;margin:0 auto;width:100%}.pad{padding:32px 40px 90px}
+.view{display:none;animation:f .3s ease}.view.active{display:block}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.head{display:flex;align-items:flex-start;gap:15px;margin-bottom:6px}
+.badge{flex:0 0 auto;min-width:46px;height:46px;padding:0 9px;border-radius:12px;display:grid;place-items:center;font-size:18px;font-weight:700;background:var(--accent-soft);color:var(--accent)}
+.head h1{font-size:23px;margin:0}.sub{color:var(--ink2);font-size:13.5px;margin-top:3px}
+.tell{border-left:3px solid var(--accent);background:var(--accent-soft);padding:13px 16px;border-radius:0 10px 10px 0;margin:18px 0}
+.tell .l{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:3px}
+h2.sec{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:26px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--border)}
+h3.c{font-size:16px;margin:18px 0 4px}
+p{margin:8px 0}ul{margin:8px 0;padding-left:20px}li{margin:5px 0}
+.k{background:var(--code-bg);color:var(--code-ink);padding:1px 6px;border-radius:5px;font-size:12.5px}
+.hl{background:var(--term);padding:0 4px;border-radius:4px}b.ac{color:var(--accent)}
+pre.code{background:var(--code-bg);color:var(--code-ink);border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:12.5px;line-height:1.65;margin:12px 0;white-space:pre}
+pre.code .cm{color:var(--ink2)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+th{background:var(--bg-mid);text-align:left;padding:9px 12px;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink2)}
+td{padding:9px 12px;border-top:1px solid var(--border);vertical-align:top}
+tr:nth-child(even) td{background:var(--bg-light)}
+.one{border:1px solid var(--accent);border-radius:10px;padding:13px 16px;margin:16px 0 6px;background:var(--accent-soft);font-size:14px}
+.one .l{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:4px}.one i{font-style:italic}
+.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 48px;border:1px solid var(--border);border-radius:10px;margin:9px 0;background:var(--bg-light)}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:7px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;font-family:"DM Sans",sans-serif}
+.steps li b{color:var(--accent)}
+details.d{border:1px solid var(--border);border-radius:10px;margin:8px 0;overflow:hidden}
+details.d summary{list-style:none;cursor:pointer;padding:12px 15px;font-weight:500;font-size:14px;display:flex;gap:9px;align-items:center;transition:background .15s}
+details.d summary::-webkit-details-marker{display:none}
+details.d summary:hover{background:var(--bg-light)}
+details.d summary .chev{color:var(--accent);transition:transform .2s;font-size:12px}
+details.d[open] summary .chev{transform:rotate(90deg)}
+.db{padding:2px 15px 14px 15px;font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:18px;border-top:1px solid var(--border)}
+.fb{border:1px solid var(--border-d);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 15px;font-size:13px;cursor:pointer;max-width:48%;transition:background .15s}
+.fb:hover{background:var(--sel)}.fb .d{color:var(--ink2);font-size:11px;display:block}.fb.n{text-align:right;margin-left:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.mini{border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--bg-light)}
+.mini h4{margin:0 0 6px;font-size:14px;color:var(--accent)}
+@media screen and (max-width:860px){.app{grid-template-columns:1fr}.side{position:static;height:auto;border-right:none;border-bottom:1px solid var(--border)}.pad{padding:22px 18px 70px}.grid2{grid-template-columns:1fr}}
+@media print{.side,.foot{display:none!important}.app{display:block}.main,.pad{max-width:100%!important;padding:0!important}.view{display:block!important;page-break-before:always}.view:first-of-type{page-break-before:avoid}details.d{break-inside:avoid}details.d .db{display:block!important}.tell,.one,table,pre.code,.steps li,.mini{break-inside:avoid}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">Together AI · Forge Round 2</div>
+    <p class="brand-t">Technical Exercise — Prep Sheet</p>
+    <nav id="nav"></nav>
+  </aside>
+  <main class="main"><div class="pad">
+
+    <section class="view active a-blue" data-v="intro">
+      <div class="head"><div class="badge">★</div><div><h1>How to use this sheet</h1><div class="sub">10-minute summary + 5 prep steps, built from the Together docs</div></div></div>
+      <p>Read top to bottom once, then use the tables and cheat-sheet as a lookup during the exercise. Everything is distilled from the Together docs on dedicated endpoints, settings, scaling, and cluster/fine-tuning troubleshooting.</p>
+      <div class="tell"><div class="l">The mindset that wins Forge</div>Map the scenario to <b>which layer</b> it's about, state your assumptions out loud, diagnose with the right command, mitigate, recommend the config change, then note the cost/tradeoff. Forge scores your <b>reasoning and communication</b>, not just recall.</div>
+      <h2 class="sec">What's inside</h2>
+      <ul>
+        <li><b>Endpoints</b> — what they are, the create flow, and the <span class="k">id</span> vs <span class="k">name</span> trap</li>
+        <li><b>Lifecycle & Settings</b> — commands, replicas, hardware, auto-shutdown, speculative decoding, prompt caching</li>
+        <li><b>Scaling</b> — vertical vs horizontal, cost, and when to reach for each</li>
+        <li><b>Troubleshooting</b> — endpoint deploy, GPU cluster, fine-tuning</li>
+        <li><b>Mental model + 5 prep steps + cheat-sheet</b></li>
+      </ul>
+      <div class="foot"><span></span><button class="fb n" data-go="endpoint"><span class="d">Next</span>1 · Dedicated Endpoints →</button></div>
+    </section>
+
+    <section class="view a-blue" data-v="endpoint">
+      <div class="head"><div class="badge">1</div><div><h1>Dedicated Endpoints & the Create Flow</h1><div class="sub">What it is, how to create it, and the field that trips everyone up</div></div></div>
+      <h3 class="c">What a dedicated endpoint is</h3>
+      <p>Your own <b>reserved deployment</b> of a model on dedicated hardware, managed via web UI or the <span class="k">together</span> CLI/API. You own the full lifecycle: create, start, stop, restart, list, inspect, update, delete. Because hardware is reserved for you, <b>you pay while it runs</b> — so stopping (not just leaving it idle) is how you control cost.</p>
+      <h3 class="c">The core create flow</h3>
+      <ol class="steps">
+        <li><b>List hardware for the model</b> — <span class="k">together endpoints hardware --model &lt;model_id&gt;</span> → returns hardware IDs, GPU type/memory/count, price per minute, availability.</li>
+        <li><b>Create</b> — <span class="k">together endpoints create --model &lt;model&gt; --hardware &lt;hardware_id&gt; --display-name "..." --wait</span></li>
+        <li>Returns an <b>endpoint object</b>; starts in <span class="k">PENDING</span> → moves to <span class="k">STARTED</span>/<span class="k">READY</span> after provisioning (a few minutes). <b>Call inference as soon as state is STARTED.</b></li>
+      </ol>
+      <div class="tell"><div class="l">Know this cold — the classic gotcha</div>Two fields you use most:</div>
+      <table>
+        <tr><th>Field</th><th>Example</th><th>Use</th></tr>
+        <tr><td><span class="k">id</span></td><td><span class="k">endpoint-d23901de-...</span></td><td>The <b>management handle</b> — pass as <span class="k">endpoint_id</span> to inspect / start / stop / update / delete</td></tr>
+        <tr><td><span class="k">name</span></td><td><span class="k">devuser/Qwen/Qwen3.5-9B-FP8-a32b82a1</span></td><td>The <b>model string</b> you pass as the <span class="k">model</span> param when calling the <b>inference API</b> (username + base model + unique suffix, so you can run several deployments of one base model side by side)</td></tr>
+      </table>
+      <div class="one"><div class="l">Memory hook</div><i>id manages the endpoint; name is what you send inference to.</i></div>
+      <div class="foot"><button class="fb" data-go="intro"><span class="d">Previous</span>← How to use</button><button class="fb n" data-go="lifecycle"><span class="d">Next</span>2 · Lifecycle & Settings →</button></div>
+    </section>
+
+    <section class="view a-orange" data-v="lifecycle">
+      <div class="head"><div class="badge">2</div><div><h1>Lifecycle & Settings</h1><div class="sub">Commands + every knob you can configure</div></div></div>
+      <h2 class="sec">Lifecycle commands</h2>
+      <pre class="code">together endpoints hardware --model &lt;model&gt;     <span class="cm"># list hardware options</span>
+together endpoints create ... --wait            <span class="cm"># create (PENDING → STARTED)</span>
+together endpoints retrieve &lt;endpoint_id&gt;       <span class="cm"># inspect state + config</span>
+together endpoints list                          <span class="cm"># all endpoints</span>
+together endpoints list --type dedicated --usage-type on-demand
+together endpoints stop &lt;endpoint_id&gt;            <span class="cm"># pauses billing immediately</span>
+together endpoints start &lt;endpoint_id&gt;           <span class="cm"># back online, no re-provision</span>
+together endpoints update --min-replicas 2 --max-replicas 4 &lt;endpoint_id&gt;
+together endpoints delete &lt;endpoint_id&gt;          <span class="cm"># PERMANENT</span>
+together endpoints availability-zones            <span class="cm"># list zones</span></pre>
+      <ul>
+        <li><b>Stop vs delete:</b> stopping <b>pauses billing</b> + <b>preserves config</b> (restart anytime). Deletion is <b>permanent</b>. <span class="hl">Prefer stop unless you truly want it gone.</span></li>
+        <li><b>Restart</b> brings it back <b>without re-provisioning hardware</b> (subject to availability).</li>
+      </ul>
+      <h2 class="sec">Settings you can configure</h2>
+      <div class="grid2">
+        <div class="mini"><h4>Replica count</h4>A replica = a <i>worker</i> = one model instance on independent hardware. <span class="k">min-replicas</span> never scale down; <span class="k">max-replicas</span> caps cost. <b>On update you must pass BOTH together.</b></div>
+        <div class="mini"><h4>Hardware / GPU count</h4>ID: <span class="k">&lt;count&gt;x_&lt;vendor&gt;_&lt;type&gt;_&lt;mem&gt;_&lt;link&gt;</span> e.g. <span class="k">2x_nvidia_h100_80gb_sxm</span>. <b>Can't change on a running endpoint — redeploy.</b></div>
+        <div class="mini"><h4>Availability zone</h4>Target only for latency/geo needs; it <b>limits hardware availability</b> — don't set unless required.</div>
+        <div class="mini"><h4>Auto-shutdown</h4>Auto-stops after inactivity; <b>default 60 min</b>. <span class="k">--inactive-timeout N</span>; pass <span class="k">0</span> to disable. Stopped ≠ deleted; config preserved.</div>
+        <div class="mini"><h4>Speculative decoding</h4><b>On by default.</b> Improves avg throughput but risks <b>tail-latency spikes</b> (bad for real-time). Disable with <span class="k">--no-speculative-decoding</span>.</div>
+        <div class="mini"><h4>Prompt caching</h4><b>Always on, can't disable.</b> Caches repeated prefixes; stays warm while the endpoint runs (replicas reserved for you). Old <span class="k">--no-prompt-cache</span> is deprecated/ignored.</div>
+      </div>
+      <div class="foot"><button class="fb" data-go="endpoint"><span class="d">Previous</span>← 1 · Endpoints</button><button class="fb n" data-go="scaling"><span class="d">Next</span>3 · Scaling →</button></div>
+    </section>
+
+    <section class="view a-teal" data-v="scaling">
+      <div class="head"><div class="badge">3</div><div><h1>Scaling — the concept they'll probe</h1><div class="sub">Vertical vs horizontal, cost, and when to use each</div></div></div>
+      <table>
+        <tr><th></th><th>Vertical (GPUs per replica)</th><th>Horizontal (replica count)</th></tr>
+        <tr><td><b>What</b></td><td>More GPUs inside <b>one</b> replica</td><td>More <b>replicas</b></td></tr>
+        <tr><td><b>Set when</b></td><td>At <b>create</b> (fixed; redeploy to change)</td><td>Create <b>or update</b> (dynamic autoscale)</td></tr>
+        <tr><td><b>Improves</b></td><td>Generation speed, <b>lower TTFT</b>, per-replica max RPS, fits big models/context</td><td><b>Aggregate RPS</b>, fault tolerance, concurrency</td></tr>
+        <tr><td><b>Reach for it when</b></td><td>Compute-bound, memory-intensive (model/context too big for 1 GPU), single-node parallelism, low-latency per request</td><td>High concurrent requests, I/O-bound, fault tolerance, multi-node parallelism</td></tr>
+      </table>
+      <div class="tell"><div class="l">The three facts to say out loud</div>
+        <ul style="margin:2px 0">
+          <li><b>Only horizontal scaling is dynamic</b> (autoscales between min/max). Vertical is fixed at create.</li>
+          <li><b>Cost ∝ active replicas</b> — 1→2 replicas doubles GPU cost while running. Set <span class="k">min</span> = lowest that meets steady-state latency; <span class="k">max</span> = a ceiling against runaway spend.</li>
+          <li><b>Max isn't guaranteed</b> — the platform scales to the largest replica count hardware availability allows; a constrained pool may give fewer than <span class="k">max</span>.</li>
+        </ul>
+      </div>
+      <div class="one"><div class="l">Say it in one line</div><i>"Vertical = GPUs per replica, fixed at create, for compute/memory/latency. Horizontal = replicas, dynamic, for concurrency, throughput, and fault tolerance. I'd pick based on whether the bottleneck is per-request speed or aggregate load — and I'd remember cost scales with active replicas."</i></div>
+      <div class="foot"><button class="fb" data-go="lifecycle"><span class="d">Previous</span>← 2 · Settings</button><button class="fb n" data-go="ts-endpoint"><span class="d">Next</span>4 · Endpoint Troubleshooting →</button></div>
+    </section>
+
+    <section class="view a-red" data-v="ts-endpoint">
+      <div class="head"><div class="badge">4</div><div><h1>Endpoint Troubleshooting</h1><div class="sub">Deploy problems — and the fast fix</div></div></div>
+      <details class="d" open><summary><span class="chev">▶</span>Low availability → endpoint stuck queued</summary><div class="db">Hardware exists but only enough for a partial replica count → endpoint starts and scales to what's available. If your <b>min-replicas exceeds current capacity, it stays queued</b> until capacity recovers. <span class="hl">Fix: lower the minimum replica count.</span></div></details>
+      <details class="d"><summary><span class="chev">▶</span>"Hardware for endpoint not available now"</summary><div class="db">The SKU is fully claimed → try a <b>comparable model on different hardware</b> (use <span class="k">whichllm.together.ai</span> for substitutes) or retry later.</div></details>
+      <details class="d"><summary><span class="chev">▶</span>Model not supported</summary><div class="db">Not every model is deployable on a dedicated endpoint (check the dedicated-endpoint model catalog). A <b>fine-tuned model can only deploy if its base model is supported.</b></div></details>
+      <div class="one"><div class="l">Say it in one line</div><i>"If it's stuck queued, min-replicas is above current capacity — I'd lower the minimum to start on partial capacity. If the SKU is fully claimed, I'd swap to a comparable model/hardware via whichllm or retry."</i></div>
+      <div class="foot"><button class="fb" data-go="scaling"><span class="d">Previous</span>← 3 · Scaling</button><button class="fb n" data-go="ts-cluster"><span class="d">Next</span>5 · Cluster Troubleshooting →</button></div>
+    </section>
+
+    <section class="view a-red" data-v="ts-cluster">
+      <div class="head"><div class="badge">5</div><div><h1>GPU Cluster Troubleshooting</h1><div class="sub">If the scenario is raw GPU boxes / K8s / Slurm</div></div></div>
+      <table>
+        <tr><th>Symptom</th><th>Checks / fix</th></tr>
+        <tr><td>Can't see nodes</td><td>Cluster status "Ready" in UI; re-pull creds: <span class="k">tg beta clusters get-credentials &lt;CLUSTER_ID&gt;</span></td></tr>
+        <tr><td>SSH connection refused</td><td>SSH key must be added <b>before</b> cluster creation; check connection command in UI; verify hostname</td></tr>
+        <tr><td>Capacity unavailable</td><td>"Notify Me" option; try a different region; contact support for custom needs</td></tr>
+        <tr><td>Pods not scheduling</td><td><span class="k">kubectl get nodes</span>; verify requests don't exceed available; check taints: <span class="k">kubectl describe node &lt;node&gt;</span></td></tr>
+        <tr><td>Storage mount issues</td><td><span class="k">kubectl get pvc</span> (Bound?); volume name matches shared volume; storage class exists</td></tr>
+        <tr><td>Slurm jobs not running</td><td><span class="k">sinfo</span> (node status); partition available?; <span class="k">scontrol show job &lt;jobid&gt;</span></td></tr>
+      </table>
+      <div class="foot"><button class="fb" data-go="ts-endpoint"><span class="d">Previous</span>← 4 · Endpoint TS</button><button class="fb n" data-go="finetune"><span class="d">Next</span>6 · Fine-Tuning →</button></div>
+    </section>
+
+    <section class="view a-amber" data-v="finetune">
+      <div class="head"><div class="badge">6</div><div><h1>Fine-Tuning</h1><div class="sub">If the scenario is training a custom model</div></div></div>
+      <h3 class="c">Two modes</h3>
+      <ul>
+        <li><b>LoRA</b> (default) — trains small adapter weights on the frozen base; faster, cheaper, right for most cases.</li>
+        <li><b>Full fine-tuning</b> — updates every weight; more compute, better when base behavior must shift substantially.</li>
+      </ul>
+      <h3 class="c">Job timing & states</h3>
+      <p>Moves <span class="k">pending → queued → running</span>. Usually <span class="k">running</span> within a minute if hardware is free; most start within an hour. <b>No SLA on queue wait.</b></p>
+      <table>
+        <tr><th>Failure state</th><th>Meaning → action</th></tr>
+        <tr><td>Cancelled</td><td>Usually a failed balance check → add funds / raise limit, resubmit</td></tr>
+        <tr><td>User error</td><td>Bad input — usually dataset validation or an incompatible continued-FT checkpoint; the event log names it</td></tr>
+        <tr><td>Error</td><td>Together-side, usually transient</td></tr>
+      </table>
+      <ul>
+        <li><b>Diagnose:</b> <span class="k">tg fine-tuning retrieve &lt;JOB_ID&gt;</span> and <span class="k">tg fine-tuning list-events &lt;JOB_ID&gt;</span></li>
+        <li><b>File upload 401/403</b> = API key missing/inactive. <b>Data validation</b> runs server-side after upload, before training — read the <span class="k">validation_report</span>.</li>
+        <li><b>Automatic restarts:</b> internal errors (e.g. hardware failure) may auto-restart (not guaranteed); check event log for restart event, new job ID, and <b>automatic refund</b>.</li>
+        <li><b>Error codes:</b> standard HTTP; <b>transient 5xx (503, 504, 524, 529) are safe to retry</b> after a short wait; contact support if they persist.</li>
+      </ul>
+      <div class="foot"><button class="fb" data-go="ts-cluster"><span class="d">Previous</span>← 5 · Cluster TS</button><button class="fb n" data-go="prep"><span class="d">Next</span>Mental Model & Prep →</button></div>
+    </section>
+
+    <section class="view a-purple" data-v="prep">
+      <div class="head"><div class="badge">✓</div><div><h1>Mental Model & 5 Prep Steps</h1><div class="sub">Carry this into the room</div></div></div>
+      <h2 class="sec">Map the scenario to the layer</h2>
+      <ul>
+        <li><b>"Deploy / serve a model, tune performance or cost"</b> → dedicated endpoints + settings + scaling (§1–3)</li>
+        <li><b>"Endpoint won't come up / stuck"</b> → endpoint troubleshooting (§4): availability, hardware claimed, model not supported</li>
+        <li><b>"Raw GPU box / K8s / Slurm"</b> → cluster troubleshooting (§5)</li>
+        <li><b>"Training a custom model"</b> → fine-tuning (§6)</li>
+      </ul>
+      <div class="tell"><div class="l">Senior tells that apply everywhere</div><span class="k">id</span> vs <span class="k">name</span> · stop-don't-delete · hardware fixed at create (redeploy to change) · horizontal dynamic / vertical fixed · cost = active replicas · lower min-replicas to escape a capacity queue · 5xx are retryable</div>
+      <h2 class="sec">5 steps to prepare</h2>
+      <ol class="steps">
+        <li><b>Get hands-on with the CLI end to end (highest ROI).</b> Run the lifecycle if you can: <span class="k">hardware</span> → <span class="k">create --wait</span> → <span class="k">retrieve</span> → <span class="k">update</span> → <span class="k">stop</span> → <span class="k">start</span> → <span class="k">delete</span>. Muscle memory on the commands and the id-vs-name distinction is the most likely thing tested. Can't run it? Write the commands from memory until you can reproduce §2.</li>
+        <li><b>Drill the decision-making, not just facts.</b> Justify choices out loud: vertical vs horizontal for a workload, when to target an AZ (usually not), when to disable speculative decoding (real-time tail latency), what min/max replicas for a stated latency + cost target. "I'd choose X because the workload is [compute-bound / concurrent / latency-sensitive], and the tradeoff is [cost / availability]."</li>
+        <li><b>Rehearse troubleshooting as checklists.</b> For each domain, memorize top-3 causes + first command. "Stuck queued → min-replicas above capacity → lower min"; "pods not scheduling → <span class="k">kubectl get nodes</span> / taints"; "job cancelled → balance check → add funds & resubmit." Tie back to the status-code-first triage habit.</li>
+        <li><b>Use AI + assumptions the senior way.</b> Forge allows AI and assumptions — <b>narrate them</b>: state the assumption ("dedicated on-demand endpoint on a single H100 SKU"), use AI to draft/verify commands, then sanity-check its output against the docs. Keep <span class="k">docs.together.ai</span> and <span class="k">whichllm.together.ai</span> open.</li>
+        <li><b>Do a timed dry run of one full scenario.</b> Pick a prompt ("endpoint slow under load / won't scale to max / won't deploy") and run the full arc out loud in ~10–15 min: clarify scope → state assumptions → diagnose with the right command → mitigate → recommend the config change → note cost/tradeoff → close-the-loop prevention. This rehearses pacing and the communication half of the score.</li>
+      </ol>
+      <div class="foot"><button class="fb" data-go="finetune"><span class="d">Previous</span>← 6 · Fine-Tuning</button><button class="fb n" data-go="cheat"><span class="d">Next</span>Cheat-Sheet →</button></div>
+    </section>
+
+    <section class="view a-blue" data-v="cheat">
+      <div class="head"><div class="badge">⚡</div><div><h1>One-Screen Cheat-Sheet</h1><div class="sub">Glance at this the morning of the round</div></div></div>
+      <pre class="code">id = manage endpoint  |  name = model string for inference calls
+create → PENDING → STARTED/READY (call inference when STARTED)
+stop = pause billing + keep config  |  delete = permanent → prefer STOP
+hardware ID = &lt;count&gt;x_&lt;vendor&gt;_&lt;type&gt;_&lt;mem&gt;_&lt;link&gt;  (e.g. 2x_nvidia_h100_80gb_sxm)
+hardware = FIXED at create → redeploy to change
+update replicas → MUST pass --min-replicas AND --max-replicas together
+auto-shutdown default 60min; --inactive-timeout N; 0 = disable
+speculative decoding ON by default (--no-speculative-decoding; tail-latency risk)
+prompt caching ALWAYS ON (can't disable)
+VERTICAL (GPUs/replica) = fixed → compute/memory/latency
+HORIZONTAL (replicas) = dynamic → concurrency/RPS/fault-tolerance
+cost ∝ active replicas; may not hit max if capacity constrained
+stuck queued? min-replicas &gt; capacity → lower min
+"hardware not available" → try other SKU (whichllm.together.ai) or retry
+fine-tune: LoRA (default, cheap) vs Full; cancelled=balance, user error=dataset, error=Together-side
+retryable: 5xx = 503 / 504 / 524 / 529
+cluster: nodes → kubectl get nodes | pvc → kubectl get pvc | slurm → sinfo / scontrol show job</pre>
+      <div class="foot"><button class="fb" data-go="prep"><span class="d">Previous</span>← Prep Steps</button><button class="fb n" data-go="intro"><span class="d">Back to</span>Start ↺</button></div>
+    </section>
+
+  </div></main>
+</div>
+<script>
+const NAV=[
+  {g:"Overview",items:[{id:'intro',tag:'★',label:'How to use'}]},
+  {g:"Endpoints",items:[
+    {id:'endpoint',tag:'1',label:'Dedicated Endpoints'},
+    {id:'lifecycle',tag:'2',label:'Lifecycle & Settings'},
+    {id:'scaling',tag:'3',label:'Scaling'},
+  ]},
+  {g:"Troubleshooting",items:[
+    {id:'ts-endpoint',tag:'4',label:'Endpoint deploy'},
+    {id:'ts-cluster',tag:'5',label:'GPU cluster'},
+    {id:'finetune',tag:'6',label:'Fine-tuning'},
+  ]},
+  {g:"Synthesis",items:[
+    {id:'prep',tag:'✓',label:'Mental model & prep'},
+    {id:'cheat',tag:'⚡',label:'Cheat-sheet'},
+  ]},
+];
+const nav=document.getElementById('nav');const order=[];
+NAV.forEach(grp=>{
+  const h=document.createElement('div');h.className='navgrp';h.textContent=grp.g;nav.appendChild(h);
+  grp.items.forEach(n=>{order.push(n.id);
+    const b=document.createElement('button');b.className='ni';b.dataset.go=n.id;
+    b.innerHTML=`<span class="tag">${n.tag}</span><span>${n.label}</span>`;nav.appendChild(b);});
+});
+function show(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.dataset.v===id));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.toggle('active',n.dataset.go===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go);});
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='SUMMARY')return;
+  const cur=document.querySelector('.view.active').dataset.v;const i=order.indexOf(cur);
+  if(e.key==='ArrowRight'&&i<order.length-1)show(order[i+1]);
+  if(e.key==='ArrowLeft'&&i>0)show(order[i-1]);
+});
+let _p=null;
+window.addEventListener('beforeprint',()=>{_p=[...document.querySelectorAll('details.d')].map(d=>d.open);document.querySelectorAll('details.d').forEach(d=>d.open=true);});
+window.addEventListener('afterprint',()=>{if(_p)document.querySelectorAll('details.d').forEach((d,i)=>d.open=_p[i]);_p=null;});
+</script>
+</body>
+</html>
